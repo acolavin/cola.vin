@@ -11,8 +11,8 @@ a:hover { text-decoration-thickness: 2px; }
 .muted, time { color: var(--muted); }
 nav { margin-bottom: 3rem; font-size: .95rem; }
 nav a { color: var(--muted); }
-.posts { list-style: none; padding: 0; margin: 0; }
-.posts li { margin: 0 0 1rem; display: flex; gap: 1.25rem; align-items: baseline; }
+.posts { list-style: none; padding: 0; margin: 2rem 0 0; }
+.posts li { margin: 0 0 .5rem; display: flex; gap: 1.25rem; align-items: baseline; }
 .posts time { font-size: .9rem; font-variant-numeric: tabular-nums; flex: none; }
 article header { margin-bottom: 2rem; }
 article header h1 { margin-bottom: .25rem; }
