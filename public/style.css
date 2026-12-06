@@ -1,0 +1,24 @@
+:root { color-scheme: light dark; --fg: #1a1a1a; --muted: #666; --bg: #fdfdfc; --rule: #e4e4e0; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #999; --bg: #141414; --rule: #2c2c2a; } }
+html { background: var(--bg); color: var(--fg); }
+body { font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+       max-width: 36rem; margin: 0 auto; padding: 10vh 1.5rem 4rem; }
+h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 1.25rem; letter-spacing: -.01em; line-height: 1.3; }
+p { margin: 0 0 1rem; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+.links { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.muted, time { color: var(--muted); }
+nav { margin-bottom: 3rem; font-size: .95rem; }
+nav a { color: var(--muted); }
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { margin: 0 0 1rem; display: flex; gap: 1.25rem; align-items: baseline; }
+.posts time { font-size: .9rem; font-variant-numeric: tabular-nums; flex: none; }
+article header { margin-bottom: 2rem; }
+article header h1 { margin-bottom: .25rem; }
+article header time { font-size: .95rem; }
+article p { margin-bottom: 1.25rem; }
+blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); font-style: italic; }
+hr { border: 0; text-align: center; margin: 2rem 0; }
+hr::after { content: "· · ·"; color: var(--muted); letter-spacing: .5em; }
+.cta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }

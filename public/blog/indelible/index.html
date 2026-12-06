@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indelible · Alex Colavin</title>
+<meta name="description" content="What do human genetics, quantum cryptography, Brett Kavanaugh, bitcoin and your deepest, darkest secret have in common? Merkle trees.">
+<meta property="og:title" content="Indelible">
+<meta property="og:description" content="What do human genetics, quantum cryptography, Brett Kavanaugh, bitcoin and your deepest, darkest secret have in common?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alex.cola.vin/blog/indelible/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/">Alex Colavin</a> / <a href="/blog/">Blog</a></nav>
+<main>
+<article>
+  <header>
+    <h1>Indelible</h1>
+    <time datetime="2026-12-06">December 6, 2026</time>
+  </header>
+
+  <p>What do human genetics, quantum cryptography, Brett Kavanaugh, bitcoin and your
+    deepest, darkest secret have in common? Strap in, folks.</p>
+
+  <p>This is a really fun story, and I'm glad I finally have a reason to share it. It
+    might also be the single most useful thing I ever publish.</p>
+
+  <hr>
+
+  <p>You may have seen the news from the
+    <a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/">NSA</a>
+    and frontier labs that we need to move to post-quantum cryptography ASAP. I don't know
+    much about that, but it turns out that the keys and signatures produced by
+    quantum-resistant algorithms are roughly 40x bigger than the ones we use today. That
+    could create huge network bloat, forcing servers to exchange far more data for even
+    the simplest requests.</p>
+
+  <p>The proposed solution to that bloat is for the internet to use
+    <a href="https://en.wikipedia.org/wiki/Merkle_tree">Merkle trees</a> to bundle many of
+    those giant post-quantum certificates under a single signed root
+    (<a href="https://blog.cloudflare.com/bootstrap-mtc/">Merkle Tree Certificates</a>).
+    Critically, it is very fast and easy to prove that one item belongs to a root
+    without revealing all of the other items.</p>
+
+  <p>I was using Merkle trees heavily in 2018 at my first startup, Jungla, where we were
+    predicting whether mutations were pathogenic or benign. Genes like
+    <a href="https://en.wikipedia.org/wiki/BRCA1">BRCA1</a> encode proteins with roughly
+    35,000 possible missense mutations, only a tiny fraction of which were known by the
+    scientific community to be pathogenic. The vast majority of possible mutations in
+    this very important gene have never been observed in humans, and geneticists
+    discover novel BRCA1 mutations all the time, most of which can't be definitively
+    classified as pathogenic or benign.</p>
+
+  <p>Every month, <a href="https://www.ncbi.nlm.nih.gov/clinvar/">ClinVar</a>, the US
+    national database of clinical variants, publishes new findings from clinical genetic
+    testing labs across the country. This presented a compelling opportunity for us to
+    prospectively establish the accuracy of our predictions. We could literally make
+    predictions in March and wait a few months to see what our accuracy was in July on
+    all the new variants published in the interim.</p>
+
+  <p>So we set out to figure out how to make a contemporaneous record of our predictions
+    and unseal them months later, revealing our predictions only for the variants that had
+    since been classified, without revealing our predictions for all the others. And who
+    would believe us?</p>
+
+  <p>That's when I learned about Merkle trees. I could encode all of our predictions into a
+    single Merkle root, then later reveal just the predictions for mutations that other
+    labs had classified. We initially published our roots on Twitter under the username
+    <a href="https://twitter.com/jun9la">jun9la</a> (which you can look up today; we were
+    idiots, but that was the best idea we had for a public ledger). Only later did we
+    realize that you could
+    <a href="https://en.bitcoin.it/wiki/OP_RETURN">attach messages to bitcoin
+    transactions</a>, which become a permanent part of the public bitcoin ledger with an
+    irrefutable timestamp (<a href="https://opentimestamps.org/">OpenTimestamps</a> does
+    exactly this). This remains the only thing I've ever found useful about
+    cryptocurrency.</p>
+
+  <hr>
+
+  <p>OK… so… NSA, bitcoin, quantum cryptography, human genetics… oh right, I forgot
+    Brett!</p>
+
+  <p>In 2018, Brett Kavanaugh was being
+    <a href="https://en.wikipedia.org/wiki/Brett_Kavanaugh_Supreme_Court_nomination">considered
+    for confirmation to the Supreme Court</a>. During the hearings, Dr. Christine Blasey
+    Ford made allegations about deeply disqualifying behavior in 1982. Her testimony lives
+    rent-free in my head:</p>
+
+  <blockquote>
+    <p><a href="https://www.pbs.org/newshour/amp/nation/watch-christine-blasey-ford-says-her-strongest-memory-of-attack-is-uproarious-laughter">“Indelible
+      in the hippocampus is the laughter.”</a></p>
+  </blockquote>
+
+  <p>Unfortunately, critics were quick to point out that Dr. Ford did not have a
+    contemporaneous account. And why would she? I certainly don't write down every bad
+    thing people do in a journal in case I am one day summoned by the Senate Judiciary
+    Committee to testify.</p>
+
+  <p>Would Kavanaugh not have been confirmed if Dr. Ford's contemporaneous account could
+    be irrefutably anchored to 1982? Maybe. It wasn't possible then, but today it's
+    easy.</p>
+
+  <p>I used Claude to build a self-contained, single-page website that makes it a cinch
+    to encode, anchor and (one day, optionally) reveal your secrets. The page doesn't save
+    your secrets anywhere, and it works without an internet connection.</p>
+
+  <p class="cta">I hope you never have a reason to, but if you need to make a
+    contemporaneous account and don't want to be accused of lying, feel free to download
+    the page yourself or use it at
+    <a href="https://indelible.cola.vin"><strong>indelible.cola.vin</strong></a>.</p>
+</article>
+</main>
+</body>
+</html>
