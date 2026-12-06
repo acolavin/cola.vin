@@ -74,7 +74,9 @@
   <figure>
     <img src="predictions-tree.png" width="976" height="752" loading="lazy"
       alt="A Merkle tree with eight leaves, each a predicted pathogenicity score such as P(A35E)=0.9, hashed pairwise up to a single root hash.">
-    <figcaption>Eight predictions, one root. Revealing P(A35E)=0.9 takes just three hashes.</figcaption>
+    <figcaption>To encode our millions of predictions, we created a Merkle tree where each
+      leaf is a prediction, and tweeted the root. Later, we could reveal select predictions
+      as needed to prove our model's prospective accuracy.</figcaption>
   </figure>
 
   <p>We initially published our roots on Twitter under the username
