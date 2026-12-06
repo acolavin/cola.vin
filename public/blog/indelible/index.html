@@ -59,16 +59,37 @@
     predictions in March and wait a few months to see what our accuracy was in July on
     all the new variants published in the interim.</p>
 
-  <p>So we set out to figure out how to make a contemporaneous record of our predictions
-    and unseal them months later, revealing our predictions only for the variants that had
-    since been classified, without revealing our predictions for all the others. And who
-    would believe us?</p>
+  <p>But how the heck could we do that in a way anyone would trust? We had predictions
+    for thousands of genes and millions of variants. Publishing all of them up front would
+    give away our work, and keeping them private meant nobody had any reason to believe we
+    hadn't quietly edited them after the fact. We needed a way to commit to every single
+    prediction on day one, then months later reveal only the handful of variants that had
+    since been classified, and let anyone verify that those were exactly the predictions
+    we'd made.</p>
 
   <p>That's when I learned about Merkle trees. I could encode all of our predictions into a
     single Merkle root, then later reveal just the predictions for mutations that other
-    labs had classified. We initially published our roots on Twitter under the username
+    labs had classified.</p>
+
+  <figure>
+    <img src="predictions-tree.png" width="976" height="752" loading="lazy"
+      alt="A Merkle tree with eight leaves, each a predicted pathogenicity score such as P(A35E)=0.9, hashed pairwise up to a single root hash.">
+    <figcaption>A toy version: each prediction is a leaf, pairs of leaves are hashed
+      together, and everything rolls up into one root. To reveal P(A35E)=0.9 later, you
+      only need to show the few hashes along its path to the root.</figcaption>
+  </figure>
+
+  <p>We initially published our roots on Twitter under the username
     <a href="https://twitter.com/jun9la">jun9la</a> (which you can look up today; we were
-    idiots, but that was the best idea we had for a public ledger). Only later did we
+    idiots, but that was the best idea we had for a public ledger).</p>
+
+  <figure>
+    <img src="jun9la-tweets.png" width="1246" height="564" loading="lazy"
+      alt="Two tweets from @jun9la on November 20, 2016, each containing only a string of hexadecimal hashes separated by colons.">
+    <figcaption>Our state-of-the-art public ledger.</figcaption>
+  </figure>
+
+  <p>Only later did we
     realize that you could
     <a href="https://en.bitcoin.it/wiki/OP_RETURN">attach messages to bitcoin
     transactions</a>, which become a permanent part of the public bitcoin ledger with an
@@ -104,6 +125,13 @@
   <p>I used Claude to build a self-contained, single-page website that makes it a cinch
     to encode, anchor and (one day, optionally) reveal your secrets. The page doesn't save
     your secrets anywhere, and it works without an internet connection.</p>
+
+  <figure>
+    <img src="laughter-tree.png" width="970" height="582" loading="lazy"
+      alt="Each word of “Indelible in the hippocampus is the laughter.” as a leaf of a Merkle tree, hashed up to a single root hash.">
+    <figcaption>Dr. Ford's sentence, encoded word by word. Publish the root today; reveal
+      any word, or all of them, whenever you choose.</figcaption>
+  </figure>
 
   <p class="cta">I hope you never have a reason to, but if you need to make a
     contemporaneous account and don't want to be accused of lying, feel free to
